@@ -22,13 +22,6 @@ export function Footer() {
               {s.label}
             </a>
           ))}
-          <a
-            href={`tel:${profile.phone}`}
-            data-cursor="CALL"
-            className="font-body text-[13px] uppercase tracking-[0.15em] text-mist transition-colors hover:text-bone"
-          >
-            {profile.phone}
-          </a>
         </div>
 
         <div className="font-body text-[13px] text-mist">© {new Date().getFullYear()} {profile.name}</div>

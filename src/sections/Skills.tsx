@@ -5,7 +5,7 @@ import { skills } from '@/data/content'
 import { SKILL_ICONS } from '@/data/skillIcons'
 import { usePointer } from '@/hooks/usePointer'
 import { useInViewOnce } from '@/hooks/useInViewOnce'
-import { useIsMobile, useMediaQuery, usePrefersReducedMotion } from '@/hooks/useMediaQuery'
+import { useIsMobile, usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 const SkillsCanvas = lazy(() => import('@/three/SkillsCanvas').then((m) => ({ default: m.SkillsCanvas })))
 
@@ -21,17 +21,15 @@ export function Skills() {
   const pointer = usePointer()
   const [hovered, setHovered] = useState<{ name: string; category: string } | null>(null)
   const isMobile = useIsMobile()
-  // Below lg the constellation sits under the copy instead of behind it (matches the lg: classes below)
-  const stacked = useMediaQuery('(max-width: 1023px)')
   const reducedMotion = usePrefersReducedMotion()
   const { ref: canvasRef, inView } = useInViewOnce<HTMLDivElement>()
   const showCanvas = !reducedMotion && inView
 
   return (
-    <section id="skills" className="relative flex flex-col overflow-hidden bg-void px-6 py-32 md:px-10 lg:block lg:min-h-screen">
+    <section id="skills" className="relative flex flex-col overflow-hidden bg-void px-6 py-24 md:py-32 md:px-10 lg:block lg:min-h-screen">
       <div
         ref={canvasRef}
-        className="relative order-last -mx-6 mt-6 h-[24rem] md:-mx-10 md:h-[34rem] lg:absolute lg:inset-0 lg:m-0 lg:h-auto"
+        className="relative order-last -mx-6 mt-6 h-[24rem] md:-mx-10 md:h-[34rem] lg:absolute lg:inset-y-0 lg:left-[44%] lg:right-0 lg:m-0 lg:h-auto"
       >
         {showCanvas ? (
           <Suspense fallback={null}>
@@ -40,11 +38,10 @@ export function Skills() {
               onHover={setHovered}
               quality={isMobile ? 'low' : 'high'}
               isMobile={isMobile}
-              compact={stacked}
             />
           </Suspense>
         ) : (
-          <div className="flex h-full flex-wrap content-center justify-center gap-3 p-6 lg:opacity-40">
+          <div className="flex h-full flex-wrap content-center justify-center gap-3 p-6">
             {skills.map((s) => {
               const entry = SKILL_ICONS[s.name]
               const Icon = entry?.icon
@@ -61,6 +58,7 @@ export function Skills() {
                 >
                   {Icon ? (
                     <Icon
+                      aria-hidden
                       size={14}
                       className="text-mist transition-colors duration-300 group-hover:text-[var(--icon-color)]"
                     />
@@ -73,20 +71,13 @@ export function Skills() {
         )}
       </div>
 
-      {/* Blend the constellation into the neighboring sections and keep the copy legible over it */}
-      <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-b from-void via-transparent to-void lg:block" />
-      <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-void via-void/35 to-void/5 lg:block" />
-      <div
-        className="pointer-events-none absolute inset-0 hidden lg:block"
-        style={{ boxShadow: 'inset 0 0 220px 90px rgba(10,10,11,0.85)' }}
-      />
+      <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-col justify-center lg:min-h-[calc(100vh-16rem)]">
+        <div className="lg:max-w-sm">
+          <SectionHeading number="04" label="Tech Stack" />
+        </div>
 
-      {/* Sits above the nodes (z-index up to 20) without blocking their hover */}
-      <div className="pointer-events-none relative z-[21] mx-auto flex w-full max-w-6xl flex-col justify-center lg:min-h-[calc(100vh-16rem)]">
-        <SectionHeading number="04" label="Tech Stack" />
-
-        <div className="max-w-md">
-          <h3 className="font-display text-3xl leading-tight text-bone md:text-4xl">
+        <div className="max-w-md lg:max-w-sm">
+          <h3 className="font-display text-2xl leading-snug text-bone md:text-3xl">
             Technologies I reach for, in one continuous system.
           </h3>
           <p className="mt-6 font-body text-sm leading-relaxed text-mist">

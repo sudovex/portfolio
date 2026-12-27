@@ -5,7 +5,7 @@ import { profile, focusAreas } from '@/data/content'
 
 export function About() {
   return (
-    <section id="about" className="relative bg-void px-6 py-32 md:px-10">
+    <section id="about" className="relative bg-void px-6 py-24 md:py-32 md:px-10">
       <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <SectionHeading number="02" label="About" />

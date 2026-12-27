@@ -38,8 +38,8 @@ export function Hero() {
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-void/20 via-transparent to-void" />
 
-        <div className="relative flex h-full flex-col justify-between px-6 pb-10 pt-32 md:px-10">
-          <div>
+        <div className="relative flex h-full flex-col justify-between px-6 pb-10 pt-28 md:px-10 md:pt-32">
+          <div className="mx-auto w-full max-w-6xl md:landscape:my-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -67,7 +67,7 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 1.05 }}
-              className="mt-4 max-w-md font-body text-sm uppercase tracking-[0.2em] text-mist"
+              className="mt-4 max-w-xs font-body md:max-w-md text-sm uppercase tracking-[0.2em] text-mist"
             >
               {profile.role} · {profile.currentTitle} at {profile.currentCompany}
             </motion.p>
@@ -100,7 +100,7 @@ function AnimatedWord({ text, delay }: { text: string; delay: number }) {
         initial={{ y: '100%' }}
         animate={{ y: '0%' }}
         transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
-        className="block text-[15vw] md:text-[8vw]"
+        className="block text-[15vw] md:text-[min(8vw,8rem)]"
       >
         {text}
       </motion.span>

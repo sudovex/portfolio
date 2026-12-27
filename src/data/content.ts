@@ -14,7 +14,6 @@ export const profile = {
     "I'm currently accepting new freelance projects and collaborations — custom web applications, e-commerce solutions, or any other digital product.",
   location: 'Maharashtra, India',
   email: 'dev.shubham.mali@gmail.com',
-  phone: '8421075337',
   website: 'shubhamm.info',
 } as const
 
