@@ -18,7 +18,7 @@ export function Education() {
               transition={{ duration: 0.7, delay: i * 0.1 }}
               className="grid gap-4 border-t border-line py-10 last:border-b md:grid-cols-[auto_1fr_auto] md:items-baseline md:gap-10"
             >
-              <span className="font-display text-xs text-accent">{edu.year}</span>
+              <span className="font-display text-[13px] text-accent">{edu.year}</span>
 
               <div>
                 <h3 className="font-display text-2xl leading-tight text-bone md:text-4xl">
@@ -29,11 +29,11 @@ export function Education() {
                   ))}
                 </h3>
                 <p className="mt-3 font-body text-sm text-mist">{edu.institution}</p>
-                <p className="font-body text-xs text-mist">{edu.location}</p>
+                <p className="font-body text-[13px] text-mist">{edu.location}</p>
                 <p className="mt-4 max-w-lg font-body text-sm leading-relaxed text-mist">{edu.description}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {edu.courses.map((course) => (
-                    <span key={course} className="rounded-full border border-line px-3 py-1 font-body text-[11px] text-mist">
+                    <span key={course} className="rounded-full border border-line px-3 py-1 font-body text-xs text-mist">
                       {course}
                     </span>
                   ))}

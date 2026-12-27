@@ -65,7 +65,7 @@ export function Contact() {
           <a
             href={`mailto:${profile.email}`}
             data-cursor="SEND"
-            className="group inline-flex items-center gap-3 border border-line px-8 py-4 font-display text-xs uppercase tracking-[0.25em] text-bone transition-colors duration-300 hover:border-accent hover:text-accent"
+            className="group inline-flex items-center gap-3 border border-line px-8 py-4 font-display text-[13px] uppercase tracking-[0.25em] text-bone transition-colors duration-300 hover:border-accent hover:text-accent"
           >
             Start a Conversation
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -73,7 +73,7 @@ export function Contact() {
           <a
             href="/resume"
             data-cursor="VIEW"
-            className="group inline-flex items-center gap-3 px-8 py-4 font-display text-xs uppercase tracking-[0.25em] text-mist transition-colors duration-300 hover:text-bone"
+            className="group inline-flex items-center gap-3 px-8 py-4 font-display text-[13px] uppercase tracking-[0.25em] text-mist transition-colors duration-300 hover:text-bone"
           >
             Download Resume
             <span className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>

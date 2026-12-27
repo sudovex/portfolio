@@ -36,7 +36,7 @@ export function ScrollProgress() {
           style={{ transform: 'scaleY(0)' }}
         />
       </div>
-      <span className="mt-3 font-display text-[10px] tracking-[0.2em] text-mist">
+      <span className="mt-3 font-display text-xs tracking-[0.2em] text-mist">
         {String(activeIndex + 1).padStart(2, '0')}
       </span>
     </div>

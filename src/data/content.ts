@@ -13,7 +13,7 @@ export const profile = {
   availability:
     "I'm currently accepting new freelance projects and collaborations — custom web applications, e-commerce solutions, or any other digital product.",
   location: 'Maharashtra, India',
-  email: 'shubhammali929@gmail.com',
+  email: 'dev.shubham.mali@gmail.com',
   phone: '8421075337',
   website: 'shubhamm.info',
 } as const
@@ -34,7 +34,7 @@ export const focusAreas = [
 ] as const
 
 export const socials = [
-  { label: 'GitHub', url: 'https://github.com/shubhammali929', key: 'github' },
+  { label: 'GitHub', url: 'https://github.com/sudovex', key: 'github' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/shubhammalidev/', key: 'linkedin' },
   { label: 'Email', url: 'mailto:dev.shubham.mali@gmail.com', key: 'email' },
   { label: 'Buy me a coffee', url: 'https://buymeacoffee.com/shubhammali', key: 'coffee' },
@@ -47,7 +47,7 @@ export const education = [
     location: 'Pune, Maharashtra',
     year: '2022 — 2024',
     description:
-      "In pursuit of my Master's degree in Computer Science, exploring advanced topics and sharpening my skills in software development.",
+      "Completed my Master's degree in June 2024, exploring advanced topics and sharpening my skills in software development.",
     courses: ['Advanced Web Development', 'Cloud Computing', 'Data Science', 'Software Architecture'],
   },
   {
@@ -68,22 +68,24 @@ export type Project = {
   github?: string
   live?: string
   videoDemo?: string
+  note?: string
 }
 
 export const projects: Project[] = [
   {
     title: 'Web Messenger Platform',
     description:
-      'Hosted web messenger platform with 50+ registered users. Built with responsive design achieving 30% improvement in cross-device accessibility.',
+      'Web messenger platform that reached 50+ registered users. Built with responsive design achieving 30% improvement in cross-device accessibility.',
     technologies: ['HTML', 'CSS', 'JavaScript', 'PHP'],
-    live: 'https://lets-chat-webmessenger.000webhostapp.com/',
+    // The old 000webhostapp.com address is gone. Add `live` back once it is rehosted.
+    note: 'No longer hosted',
   },
   {
     title: 'FixMyCode — AI Code Editor',
     description:
       'Advanced code editor combining lightweight editing with AI-powered code transformation using OpenAI Codex API integration.',
     technologies: ['React', 'JavaScript', 'Firebase', 'OpenAI API'],
-    github: 'https://github.com/shubhammali929/fix_my_code',
+    github: 'https://github.com/sudovex/fix_my_code',
     live: 'https://fixmycode.netlify.app/',
     videoDemo: 'https://www.youtube.com/watch?v=znxQCv4sGuA',
   },
@@ -92,16 +94,24 @@ export const projects: Project[] = [
     description:
       'Hands-free mobile app for safe location exploration while driving. Voice-command enabled for discovering nearby attractions without distraction.',
     technologies: ['React', 'Express.js', 'Node.js', 'MongoDB'],
-    github: 'https://github.com/shubhammali929/Highway-Alerts',
+    github: 'https://github.com/sudovex/Highway-Alerts',
     live: 'https://highway-alerts.netlify.app/',
   },
 ]
 
-export const certifications = [
+export type Certification = {
+  title: string
+  organization: string
+  description: string
+  credentialId?: string
+  link?: string
+  badge: 'gold' | 'silver' | 'bronze'
+}
+
+export const certifications: Certification[] = [
   {
     title: 'Java 5-Star Gold Badge',
     organization: 'HackerRank',
-    date: 'Verified',
     description:
       'Achieved 5-star gold badge in Java programming, demonstrating advanced proficiency in Java problem-solving and algorithms.',
     credentialId: '@shubhammali929',
@@ -111,7 +121,6 @@ export const certifications = [
   {
     title: 'Ethical Hacking and Cybersecurity',
     organization: 'Udemy',
-    date: 'Certified',
     description:
       'Comprehensive certification in ethical hacking techniques, cybersecurity fundamentals, and penetration testing methodologies.',
     credentialId: 'UC-b01608d3-ee10-467e-9746-be55c99e6a5c',
@@ -121,40 +130,35 @@ export const certifications = [
   {
     title: 'Java Certification',
     organization: 'HackerRank',
-    date: 'Certified',
     description: 'Verified proficiency in core Java concepts, object-oriented design, and language fundamentals.',
     credentialId: 'a98571bb6275',
     link: 'https://www.hackerrank.com/certificates/a98571bb6275',
     badge: 'silver',
   },
   {
-    title: 'Problem Solving (Intermediate)',
+    title: 'Beginner DSA in Java',
     organization: 'CodeChef',
-    date: 'Certified',
-    description: 'Intermediate-level certification in algorithmic problem solving, data structures, and optimization techniques.',
+    description: 'Certification in data structures and algorithms, using Java for problem solving.',
     credentialId: '8b97995',
     link: 'https://www.codechef.com/certificates/public/8b97995',
     badge: 'silver',
   },
   {
-    title: 'SQL (Basics & Intermediate)',
-    organization: 'CodeChef',
-    date: 'Certified',
-    description: 'Certification covering SQL fundamentals through intermediate database management, queries, and data manipulation.',
-    credentialId: '8b97995',
-    link: 'https://www.codechef.com/certificates/public/8b97995',
+    // Both used to link to the CodeChef DSA certificate above. Add `link` and `credentialId` to make this verifiable.
+    title: 'Problem Solving & SQL',
+    organization: 'Certified',
+    description: 'Problem Solving (Intermediate) and SQL (Basics & Intermediate): algorithms, data structures, queries, and data manipulation.',
     badge: 'bronze',
   },
   {
     title: 'Python Programming Certification',
     organization: 'GUVI',
-    date: 'Certified',
     description: 'Certified proficiency in Python programming fundamentals, covering syntax, data structures, and problem solving.',
     credentialId: 'H06b40zx92819fu0P6',
     link: 'https://www.guvi.in/share-certificate/H06b40zx92819fu0P6',
     badge: 'bronze',
   },
-] as const
+]
 
 // Every technology below is directly referenced on shubhamm.info or Shubham's resume (skills copy, project, or professional experience).
 export const skills = [

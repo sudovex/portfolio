@@ -28,7 +28,7 @@ export function About() {
               className="absolute inset-0 h-full w-full object-cover grayscale-[0.15] contrast-[1.05]"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/70 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-4 font-display text-[10px] uppercase tracking-[0.25em] text-bone">
+            <div className="absolute bottom-4 left-4 font-display text-xs uppercase tracking-[0.25em] text-bone">
               {profile.location}
             </div>
           </div>
@@ -70,9 +70,9 @@ export function About() {
                 transition={{ delay: i * 0.12, duration: 0.6 }}
                 className="border-t border-line pt-4"
               >
-                <div className="font-display text-xs text-accent">0{i + 1}</div>
+                <div className="font-display text-[13px] text-accent">0{i + 1}</div>
                 <h3 className="mt-2 font-display text-base text-bone">{area.title}</h3>
-                <p className="mt-2 font-body text-xs leading-relaxed text-mist">{area.description}</p>
+                <p className="mt-2 font-body text-sm leading-relaxed text-mist">{area.description}</p>
               </motion.div>
             ))}
           </div>

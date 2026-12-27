@@ -51,7 +51,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
 
           <div className="flex flex-col items-center gap-2">
             <div className="font-display text-sm tracking-[0.3em] text-bone">{profile.name.toUpperCase()}</div>
-            <div className="font-body text-[10px] uppercase tracking-[0.25em] text-mist">{profile.subRole}</div>
+            <div className="font-body text-xs uppercase tracking-[0.25em] text-mist">{profile.subRole}</div>
           </div>
 
           <div className="h-px w-40 overflow-hidden bg-line">
@@ -61,7 +61,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
               transition={{ ease: 'linear' }}
             />
           </div>
-          <div className="font-body text-[10px] uppercase tracking-[0.25em] text-mist">
+          <div className="font-body text-xs uppercase tracking-[0.25em] text-mist">
             Loading Experience — {progress}%
           </div>
         </motion.div>

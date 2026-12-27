@@ -32,12 +32,14 @@ function Node({
   color,
   name,
   category,
+  distanceFactor,
   onHover,
 }: {
   position: [number, number, number]
   color: string
   name: string
   category: string
+  distanceFactor: number
   onHover: (v: { name: string; category: string } | null) => void
 }) {
   const [hovered, setHovered] = useState(false)
@@ -69,7 +71,7 @@ function Node({
         <sphereGeometry args={[0.22, 16, 16]} />
         <meshBasicMaterial color={iconColor} transparent opacity={0} depthWrite={false} />
       </mesh>
-      <Html center distanceFactor={6} occlude={false} zIndexRange={[20, 0]}>
+      <Html center distanceFactor={distanceFactor} occlude={false} zIndexRange={[20, 0]}>
         <div
           data-cursor=""
           onPointerOver={(e) => {
@@ -113,13 +115,16 @@ export function SkillsConstellation({
   pointer,
   onHover,
   quality = 'high',
+  compact = false,
 }: {
   pointer: React.RefObject<PointerState>
   onHover: (v: { name: string; category: string } | null) => void
   quality?: 'high' | 'low'
+  /** Fit the whole sphere inside the canvas, for when it has its own block */
+  compact?: boolean
 }) {
   const group = useRef<THREE.Group>(null)
-  const radius = 2.6
+  const radius = compact ? 1.6 : 2.6
 
   const nodes = useMemo(() => {
     const positions = fibonacciSphere(skills.length, radius)
@@ -164,6 +169,7 @@ export function SkillsConstellation({
           color={GROUP_COLOR[node.group] ?? '#c98a4b'}
           name={node.name}
           category={node.group}
+          distanceFactor={compact ? 4.5 : 6}
           onHover={onHover}
         />
       ))}

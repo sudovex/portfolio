@@ -20,7 +20,7 @@ export function ResumePage() {
         <a
           href="/"
           data-cursor="BACK"
-          className="group flex items-center gap-2 font-display text-xs uppercase tracking-[0.25em] text-mist transition-colors duration-300 hover:text-bone"
+          className="group flex items-center gap-2 font-display text-[13px] uppercase tracking-[0.25em] text-mist transition-colors duration-300 hover:text-bone"
         >
           <span className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
           Back to Portfolio
@@ -35,9 +35,9 @@ export function ResumePage() {
             transition={{ duration: 0.6 }}
             className="mb-10 flex items-center gap-4"
           >
-            <span className="font-display text-xs text-accent">CV</span>
+            <span className="font-display text-[13px] text-accent">CV</span>
             <span className="h-px w-10 bg-line" />
-            <h1 className="font-display text-xs uppercase tracking-[0.35em] text-mist">Resume</h1>
+            <h1 className="font-display text-[13px] uppercase tracking-[0.35em] text-mist">Resume</h1>
           </motion.div>
 
           <motion.h2
@@ -67,7 +67,7 @@ export function ResumePage() {
               href="/resume.pdf"
               download={`${profile.name.replace(/\s+/g, '_')}_Resume.pdf`}
               data-cursor="DOWNLOAD"
-              className="group flex items-center gap-3 border border-line px-8 py-4 font-display text-xs uppercase tracking-[0.25em] text-bone transition-colors duration-300 hover:border-accent hover:text-accent"
+              className="group flex items-center gap-3 border border-line px-8 py-4 font-display text-[13px] uppercase tracking-[0.25em] text-bone transition-colors duration-300 hover:border-accent hover:text-accent"
             >
               Download Resume
               <span className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
@@ -77,7 +77,7 @@ export function ResumePage() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="OPEN"
-              className="group flex items-center gap-3 font-display text-xs uppercase tracking-[0.25em] text-mist transition-colors duration-300 hover:text-bone"
+              className="group flex items-center gap-3 font-display text-[13px] uppercase tracking-[0.25em] text-mist transition-colors duration-300 hover:text-bone"
             >
               Open in New Tab
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>

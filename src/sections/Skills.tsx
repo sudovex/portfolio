@@ -5,7 +5,7 @@ import { skills } from '@/data/content'
 import { SKILL_ICONS } from '@/data/skillIcons'
 import { usePointer } from '@/hooks/usePointer'
 import { useInViewOnce } from '@/hooks/useInViewOnce'
-import { useIsMobile, usePrefersReducedMotion } from '@/hooks/useMediaQuery'
+import { useIsMobile, useMediaQuery, usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 const SkillsCanvas = lazy(() => import('@/three/SkillsCanvas').then((m) => ({ default: m.SkillsCanvas })))
 
@@ -21,13 +21,18 @@ export function Skills() {
   const pointer = usePointer()
   const [hovered, setHovered] = useState<{ name: string; category: string } | null>(null)
   const isMobile = useIsMobile()
+  // Below lg the constellation sits under the copy instead of behind it (matches the lg: classes below)
+  const stacked = useMediaQuery('(max-width: 1023px)')
   const reducedMotion = usePrefersReducedMotion()
   const { ref: canvasRef, inView } = useInViewOnce<HTMLDivElement>()
   const showCanvas = !reducedMotion && inView
 
   return (
-    <section id="skills" className="relative min-h-screen overflow-hidden bg-void px-6 py-32 md:px-10">
-      <div ref={canvasRef} className="absolute inset-0">
+    <section id="skills" className="relative flex flex-col overflow-hidden bg-void px-6 py-32 md:px-10 lg:block lg:min-h-screen">
+      <div
+        ref={canvasRef}
+        className="relative order-last -mx-6 mt-6 h-[24rem] md:-mx-10 md:h-[34rem] lg:absolute lg:inset-0 lg:m-0 lg:h-auto"
+      >
         {showCanvas ? (
           <Suspense fallback={null}>
             <SkillsCanvas
@@ -35,10 +40,11 @@ export function Skills() {
               onHover={setHovered}
               quality={isMobile ? 'low' : 'high'}
               isMobile={isMobile}
+              compact={stacked}
             />
           </Suspense>
         ) : (
-          <div className="flex h-full flex-wrap content-center justify-center gap-3 p-6 opacity-40">
+          <div className="flex h-full flex-wrap content-center justify-center gap-3 p-6 lg:opacity-40">
             {skills.map((s) => {
               const entry = SKILL_ICONS[s.name]
               const Icon = entry?.icon
@@ -50,7 +56,7 @@ export function Skills() {
                   onBlur={() => setHovered(null)}
                   onMouseEnter={() => setHovered({ name: s.name, category: s.group })}
                   onMouseLeave={() => setHovered(null)}
-                  className="group flex items-center gap-2 rounded-full border border-line bg-void/40 px-4 py-2 font-body text-xs text-mist transition-colors duration-300 hover:border-accent/60 hover:text-bone"
+                  className="group flex items-center gap-2 rounded-full border border-line bg-void/40 px-4 py-2 font-body text-[13px] text-mist transition-colors duration-300 hover:border-accent/60 hover:text-bone"
                   style={{ ['--icon-color' as string]: entry?.color ?? '#c98a4b' }}
                 >
                   {Icon ? (
@@ -68,14 +74,15 @@ export function Skills() {
       </div>
 
       {/* Blend the constellation into the neighboring sections and keep the copy legible over it */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-void via-transparent to-void" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-void via-void/55 to-transparent md:via-void/35 lg:to-void/5" />
+      <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-b from-void via-transparent to-void lg:block" />
+      <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-void via-void/35 to-void/5 lg:block" />
       <div
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 hidden lg:block"
         style={{ boxShadow: 'inset 0 0 220px 90px rgba(10,10,11,0.85)' }}
       />
 
-      <div className="relative mx-auto flex min-h-[calc(100vh-16rem)] max-w-6xl flex-col justify-center">
+      {/* Sits above the nodes (z-index up to 20) without blocking their hover */}
+      <div className="pointer-events-none relative z-[21] mx-auto flex w-full max-w-6xl flex-col justify-center lg:min-h-[calc(100vh-16rem)]">
         <SectionHeading number="04" label="Tech Stack" />
 
         <div className="max-w-md">
@@ -98,7 +105,7 @@ export function Skills() {
                   className="border-l border-accent pl-4"
                 >
                   <div className="font-display text-xl text-bone">{hovered.name}</div>
-                  <div className="font-display text-[10px] uppercase tracking-[0.3em] text-accent">
+                  <div className="font-display text-xs uppercase tracking-[0.3em] text-accent">
                     {CATEGORY_LABEL[hovered.category] ?? hovered.category}
                   </div>
                 </motion.div>
@@ -108,7 +115,7 @@ export function Skills() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="font-display text-xs uppercase tracking-[0.3em] text-mist"
+                  className="font-display text-[13px] uppercase tracking-[0.3em] text-mist"
                 >
                   {skills.length} technologies
                 </motion.div>

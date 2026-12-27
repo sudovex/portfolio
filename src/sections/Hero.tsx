@@ -44,7 +44,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="mb-2 font-display text-xs uppercase tracking-[0.4em] text-mist"
+              className="mb-2 font-display text-[13px] uppercase tracking-[0.4em] text-mist"
             >
               {profile.subRole}
             </motion.div>
@@ -77,7 +77,7 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 1.4 }}
-            className="flex items-center gap-3 self-center font-display text-[11px] uppercase tracking-[0.3em] text-mist"
+            className="flex items-center gap-3 self-center font-display text-xs uppercase tracking-[0.3em] text-mist"
           >
             Scroll to explore
             <motion.span

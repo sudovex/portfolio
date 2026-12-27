@@ -38,7 +38,7 @@ export function Navbar() {
           <a
             href="/resume"
             data-cursor="VIEW"
-            className="hidden font-display text-xs uppercase tracking-[0.25em] text-mist transition-colors duration-300 hover:text-bone sm:inline"
+            className="hidden font-display text-[13px] uppercase tracking-[0.25em] text-mist transition-colors duration-300 hover:text-bone sm:inline"
           >
             Resume
           </a>
@@ -46,7 +46,7 @@ export function Navbar() {
           <button
             onClick={() => setOpen((v) => !v)}
             data-cursor={open ? 'CLOSE' : 'MENU'}
-            className="group flex items-center gap-3 font-display text-xs uppercase tracking-[0.25em] text-bone"
+            className="group flex items-center gap-3 font-display text-[13px] uppercase tracking-[0.25em] text-bone"
           >
             <span>{open ? 'Close' : 'Menu'}</span>
             <span className="relative flex h-8 w-8 flex-col items-center justify-center gap-[5px]">
@@ -90,7 +90,7 @@ export function Navbar() {
                     transition={{ delay: 0.05 + i * 0.03 }}
                     className="group flex items-baseline gap-4 border-b border-line py-3 text-left"
                   >
-                    <span className="font-display text-[10px] text-mist">{item.number}</span>
+                    <span className="font-display text-xs text-mist">{item.number}</span>
                     <span className="font-display text-xl text-bone/70 transition-colors duration-300 group-hover:text-accent">
                       {item.label}
                     </span>
@@ -102,7 +102,7 @@ export function Navbar() {
                 <a
                   href="/resume"
                   data-cursor="VIEW"
-                  className="font-body text-[11px] uppercase tracking-[0.2em] text-accent transition-colors hover:text-bone sm:hidden"
+                  className="font-body text-xs uppercase tracking-[0.2em] text-accent transition-colors hover:text-bone sm:hidden"
                 >
                   Resume
                 </a>
@@ -113,7 +113,7 @@ export function Navbar() {
                     target={s.url.startsWith('http') ? '_blank' : undefined}
                     rel="noopener noreferrer"
                     data-cursor="OPEN"
-                    className="font-body text-[11px] uppercase tracking-[0.2em] text-mist transition-colors hover:text-bone"
+                    className="font-body text-xs uppercase tracking-[0.2em] text-mist transition-colors hover:text-bone"
                   >
                     {s.label}
                   </a>

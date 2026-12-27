@@ -40,7 +40,7 @@ export function Experience() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="mt-1 font-display text-xs uppercase tracking-[0.35em] text-mist"
+              className="mt-1 font-display text-[13px] uppercase tracking-[0.35em] text-mist"
             >
               Years of Experience
             </motion.p>
@@ -52,7 +52,7 @@ export function Experience() {
               transition={{ delay: 0.35, duration: 0.7 }}
               className="mt-12 max-w-xl border-l border-accent/40 pl-6"
             >
-              <div className="font-display text-xs uppercase tracking-[0.3em] text-accent">Currently</div>
+              <div className="font-display text-[13px] uppercase tracking-[0.3em] text-accent">Currently</div>
               <h3 className="mt-2 font-display text-2xl text-bone md:text-3xl">
                 {profile.currentTitle} at {profile.currentCompany}
               </h3>
