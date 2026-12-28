@@ -1,4 +1,4 @@
-// Content sourced from https://shubhamm.info/ and Shubham's resume — no invented facts.
+// Content sourced from Shubham's previous site and resume — no invented facts.
 
 export const profile = {
   name: 'Shubham Mali',
@@ -14,7 +14,7 @@ export const profile = {
     "I'm currently accepting new freelance projects and collaborations — custom web applications, e-commerce solutions, or any other digital product.",
   location: 'Maharashtra, India',
   email: 'dev.shubham.mali@gmail.com',
-  website: 'shubhamm.info',
+  website: 'shubhammali.in',
 } as const
 
 export const focusAreas = [
@@ -159,7 +159,7 @@ export const certifications: Certification[] = [
   },
 ]
 
-// Every technology below is directly referenced on shubhamm.info or Shubham's resume (skills copy, project, or professional experience).
+// Every technology below is directly referenced on the previous site or Shubham's resume (skills copy, project, or professional experience).
 export const skills = [
   { name: 'React', group: 'frontend' },
   { name: 'Next.js', group: 'frontend' },
