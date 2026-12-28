@@ -138,6 +138,7 @@ export const certifications: Certification[] = [
     title: 'Database Management System',
     organization: 'Infosys Springboard',
     description: 'Course completion certificate in database management systems, issued in April 2024.',
+    link: 'https://drive.google.com/file/d/1mNzk5C7oGNvnqTg67nPYt00VxvvOH829/view',
     badge: 'silver',
   },
   {
