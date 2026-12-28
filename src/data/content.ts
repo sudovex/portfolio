@@ -135,19 +135,18 @@ export const certifications: Certification[] = [
     badge: 'silver',
   },
   {
+    title: 'Database Management System',
+    organization: 'Infosys Springboard',
+    description: 'Course completion certificate in database management systems, issued in April 2024.',
+    badge: 'silver',
+  },
+  {
     title: 'Beginner DSA in Java',
     organization: 'CodeChef',
     description: 'Certification in data structures and algorithms, using Java for problem solving.',
     credentialId: '8b97995',
     link: 'https://www.codechef.com/certificates/public/8b97995',
     badge: 'silver',
-  },
-  {
-    // Both used to link to the CodeChef DSA certificate above. Add `link` and `credentialId` to make this verifiable.
-    title: 'Problem Solving & SQL',
-    organization: 'Certified',
-    description: 'Problem Solving (Intermediate) and SQL (Basics & Intermediate): algorithms, data structures, queries, and data manipulation.',
-    badge: 'bronze',
   },
   {
     title: 'Python Programming Certification',
